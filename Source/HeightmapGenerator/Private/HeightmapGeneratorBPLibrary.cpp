@@ -39,7 +39,7 @@ int32 UHeightmapGeneratorBPLibrary::CurrentBatchCompleted = 0;
 UHeightmapGeneratorBPLibrary::UHeightmapGeneratorBPLibrary(const FObjectInitializer& ObjectInitializer): Super(ObjectInitializer){
 
 }
-void UHeightmapGeneratorBPLibrary::CreateHeightmapFromSelectionAsync(const FString& MaterialName, int32 ResolutionX1, int32 ResolutionY1){
+void UHeightmapGeneratorBPLibrary::CreateHeightmapFromSelectionAsync(int32 ResolutionX1, int32 ResolutionY1){
     if(bIsGenerating){
         UE_LOG(LogTemp, Warning, TEXT("Heightmap generation already in progress!"));
         return;
@@ -61,14 +61,8 @@ void UHeightmapGeneratorBPLibrary::CreateHeightmapFromSelectionAsync(const FStri
     UE_LOG(LogTemp, Display, TEXT("Selected in editor: %d items"), SelectedActorList.Num());
     for(AActor* Actor : SelectedActorList){
         AStaticMeshActor* MeshActor = Cast<AStaticMeshActor>(Actor);
-        if(MeshActor && MeshActor->GetStaticMeshComponent()){
-            UStaticMeshComponent* MeshComp = MeshActor->GetStaticMeshComponent();
-            if(MeshComp->GetNumMaterials() > 0){
-                UMaterialInterface* Material = MeshComp->GetMaterial(0);
-                if(Material && Material->GetName().Contains(MaterialName)){
-                    TerrainMeshes.Add(MeshActor);
-                }
-            }
+        if(MeshActor){
+            TerrainMeshes.Add(MeshActor);
         }
     }
     UE_LOG(LogTemp, Display, TEXT("Found %d terrain meshes"), TerrainMeshes.Num());

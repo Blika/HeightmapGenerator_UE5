@@ -29,7 +29,7 @@ class UHeightmapGeneratorBPLibrary : public UBlueprintFunctionLibrary
 	GENERATED_UCLASS_BODY()
 public:
     UFUNCTION(BlueprintCallable, Category = "Heightmap")
-    static void CreateHeightmapFromSelectionAsync(const FString& MaterialName, int32 ResolutionX, int32 ResolutionY);
+    static void CreateHeightmapFromSelectionAsync(int32 ResolutionX, int32 ResolutionY);
     
     UFUNCTION(BlueprintCallable, Category = "Heightmap")
     static bool IsHeightmapGenerationComplete();
